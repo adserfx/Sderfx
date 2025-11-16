@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sderfx.com</title>
+<style>
+body {margin:0; font-family:"Cairo",sans-serif; color:white; transition:background 0.5s,color 0.5s; overflow-x:hidden;}
+.fade {opacity:0; animation:fadeIn 1s forwards;}
+@keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+body.light {background:#f5f5f5; color:#222;}
+body.light .nav a {color:#222;}
+.nav {display:flex; justify-content:center; gap:20px; background:rgba(0,0,0,0.4); padding:15px; position:sticky; top:0; z-index:100;}
+.nav a {color:white; text-decoration:none; font-weight:600; transition:0.3s;}
+.nav a:hover {opacity:0.6;}
+.section {padding:50px 0; text-align:center; position:relative;}
+.btn {display:inline-block; padding:12px 25px; background:#00aaff; color:white; text-decoration:none; border-radius:10px; margin:10px; cursor:pointer; transition:0.3s;}
+.btn:hover {background:#0088cc; transform:scale(1.05);}
+.form-box {background:rgba(255,255,255,0.12); width:330px; padding:20px; margin:auto; border-radius:12px;}
+input {width:90%; padding:10px; margin:8px 0; border-radius:8px; border:none;}
+#chatBox {width:90%; height:250px; background:white; color:black; margin:auto; padding:10px; overflow-y:auto; border-radius:10px;}
+#chatInput {width:80%; padding:10px; margin-top:10px;}
+#notify {position:fixed; top:0; width:100%; background:#00cc44; color:white; padding:10px; font-weight:600; z-index:1000; display:none;}
+#fbFloat {position:fixed; right:10px; bottom:120px; background:#1877f2; color:white; padding:12px; border-radius:50%; font-weight:bold; cursor:pointer; animation:floatSide 3s ease-in-out infinite alternate;}
+#fbFloat a {color:white; text-decoration:none; display:block; width:100%; height:100%; text-align:center; line-height:36px; font-weight:bold;}
+@keyframes floatSide {0%{transform:translateX(0);}100%{transform:translateX(15px);}}
+#waBtn {position:fixed; right:10px; bottom:50px; background:#25d366; color:white; padding:12px 15px; border-radius:50px; font-weight:bold; cursor:pointer;}
+#banner {margin:20px auto; width:90%; padding:15px; background:linear-gradient(90deg,#ffcc00,#ff33aa); border-radius:12px; font-weight:bold; animation:bannerAnim 3s infinite alternate;}
+@keyframes bannerAnim {0%{transform:translateY(0);}100%{transform:translateY(8px);}}
+.contact-box {margin:20px auto; background:rgba(255,255,255,0.12); width:300px; padding:15px; border-radius:12px; font-size:18px;}
+@keyframes gradientBG {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+body {background: linear-gradient(270deg, #4b79a1, #283e51, #00aaff, #8a00ff); background-size: 800% 800%; animation: gradientBG 15s ease infinite;}
+body.light {background: linear-gradient(270deg,#f5f5f5,#dcdcdc,#aad4ff,#ffd4aa); background-size:800% 800%; animation: gradientBG 15s ease infinite;}
+</style>
+</head>
+<body class="fade">
+<div id="notify">Welcome to Sderfx.com – The ultimate website! 🚀</div>
+<nav class="nav">
+<a href="#home">Home</a>
+<a href="#register">Register</a>
+<a href="#login">Login</a>
+<a href="#games">Games</a>
+<a href="#chat">Chat</a>
+<a class="btn" onclick="toggleMode()">🌗 Light/Dark</a>
+</nav>
+<section id="home" class="section">
+<h1>Welcome to Sderfx.com</h1>
+<p>The ultimate site for games, memberships, chat, and points system</p>
+<div id="banner">🎉 New Offer – Play our new game now!</div>
+</section>
+<section id="register" class="section">
+<h2>Create Account</h2>
+<div class="form-box">
+<input id="regEmail" type="email" placeholder="Email">
+<input id="regPass" type="password" placeholder="Password">
+<a class="btn" onclick="register()">Register</a>
+</div>
+</section>
+<section id="login" class="section">
+<h2>Login</h2>
+<div class="form-box">
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Password">
+<a class="btn" onclick="login()">Login</a>
+</div>
+</section>
+<section id="games" class="section">
+<h2>🎮 Our Game</h2>
+<div class="game-grid" id="gamesGrid">
+<div class='game-card'>
+<p>Click to Play</p>
+<a class='btn' href='https://www.crazygames.com/preview/d84274c7-0957-4181-8de8-e0ac1a10fae5?gameBuildId=f87b7974-ac5c-4f86-8a68-bd560f2b9b2f&utm_source=mobile-qr-code' target='_blank' onclick='givePlayPoints()'>Start Game</a>
+</div>
+</div>
+</section>
+<section id="chat" class="section">
+<h2>Chat</h2>
+<div id="chatBox"></div>
+<input id="chatInput" placeholder="Type a message...">
+<button class="btn" onclick="sendMsg()">Send</button>
+</section>
+<section id="contact" class="section">
+<h2>Contact Me</h2>
+<div class="contact-box">📧 Contact via Email: <a href="mailto:Ezalddinissa@gmail.com">Ezalddinissa@gmail.com</a></div>
+</section>
+<div id="fbFloat"><a href="https://www.facebook.com/profile.php?id=61578128125657#" target="_blank">f</a></div>
+<div id="waBtn" onclick="window.open('https://wa.me/9660577160734','_blank')">WA</div>
+<script>
+let users = JSON.parse(localStorage.getItem('users')||'[]');
+let currentUser = JSON.parse(localStorage.getItem('currentUser')||'null');
+let msgs = JSON.parse(localStorage.getItem('chat')||'[]');
+if(users.length===0){users.push({email:'admin@sderfx.com',pass:'pass123',points:500,role:'admin'}); localStorage.setItem('users',JSON.stringify(users));}
+function register(){let e=regEmail.value,p=regPass.value; users.push({email:e,pass:p,points:10,role:'user'}); localStorage.setItem('users',JSON.stringify(users)); alert('Registered Successfully!');}
+function login(){let e=loginEmail.value,p=loginPass.value,u=users.find(x=>x.email===e && x.pass===p); if(!u){alert('Invalid credentials'); return;} currentUser=u; localStorage.setItem('currentUser',JSON.stringify(u)); alert('Logged in Successfully!');}
+function sendMsg(){let txt=chatInput.value.trim(); if(!txt || !currentUser){alert('Login first'); return;} msgs.push({user:currentUser.email,msg:txt}); localStorage.setItem('chat',JSON.stringify(msgs)); chatInput.value=''; currentUser.points+=2; let idx=users.findIndex(x=>x.email===currentUser.email); users[idx]=currentUser; localStorage.setItem('users',JSON.stringify(users));}
+function toggleMode(){document.body.classList.toggle('light');}
+function givePlayPoints(){if(!currentUser)return; currentUser.points+=10; let idx=users.findIndex(u=>u.email===currentUser.email); users[idx]=currentUser; localStorage.setItem('users',JSON.stringify(users));}
+window.onload=function(){notify.style.display='block'; setTimeout(()=>notify.style.display='none',5000);}
+</script>
+</body>
+</html>
